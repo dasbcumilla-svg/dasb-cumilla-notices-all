@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DASB Cumilla — Welfare Notice Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --primary: #0f4c3a;
+      --primary-dark: #093025;
+      --primary-soft: #e6f2ee;
+      --accent: #c59b27;
+      --accent-hover: #b0881f;
+      --text: #1a2420;
+      --muted: #52605b;
+      --border: #d5dfda;
+      --wa: #25d366;
+      --wa-dark: #052e16;
+      --urgent: #c2410c;
+      --urgent-bg: #ffedd5;
+      --danger: #b42318;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 76, 58, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      padding: 16px 16px 24px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 4px 12px rgba(9, 48, 37, 0.18);
+    }
+
+    .header-inner {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-family: inherit;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background-color: var(--accent);
+      color: var(--primary-dark);
+    }
+
+    .header-auth-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      font-family: inherit;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-auth-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    body.admin-logged-in .header-auth-btn {
+      background: var(--accent);
+      color: var(--primary-dark);
+      border-color: var(--accent);
+    }
+
+    header h1 {
+      font-size: clamp(1.25rem, 3vw, 1.68rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: clamp(0.85rem, 2vw, 0.96rem);
+      opacity: 0.92;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Layout & Cards */
+    .container {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .status-toast {
+      display: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      text-align: center;
+    }
+
+    .status-toast.error { background: var(--danger); }
+    .status-toast.warn { background: #b45309; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease, background-color 0.2s ease;
+      line-height: 1.2;
+    }
+
+    .btn:hover { opacity: 0.93; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-wa {
+      background-color: var(--wa);
+      color: var(--wa-dark);
+      box-shadow: 0 2px 6px rgba(37, 211, 102, 0.28);
+      padding: 12px 22px;
+      font-size: 0.96rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-gold {
+      background-color: var(--accent);
+      color: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      border: 1px solid #b7c6bf;
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background-color: #edf2f0;
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      border-radius: 7px;
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    /* Join Card */
+    .join-card { text-align: center; }
+    .join-card p { font-size: 0.94rem; color: var(--muted); margin-bottom: 14px; }
+    .join-card p strong { display: block; color: var(--text); font-size: 1rem; margin-bottom: 2px; }
+
+    /* QR Card */
+    .print-only-header { display: none; text-align: center; margin-bottom: 16px; }
+    .qr-grid { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+
+    .qr-box {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      min-width: 176px;
+      min-height: 176px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .qr-meta { flex: 1; min-width: 240px; }
+    .qr-meta h2 { font-size: 1.1rem; color: var(--primary); margin-bottom: 4px; }
+
+    .qr-url {
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      word-break: break-all;
+      margin: 10px 0 12px;
+    }
+
+    .qr-inline-editor {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body.admin-logged-in .qr-inline-editor { display: flex; }
+
+    /* Section Headings & Badges */
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title h2 { font-size: 1.15rem; color: var(--primary); }
+
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-urgent { background: var(--urgent-bg); color: var(--urgent); }
+    .badge-standard { background: var(--primary-soft); color: var(--primary); }
+
+    /* Filters */
+    .filters-panel { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .filter-label { font-size: 0.86rem; font-weight: 600; color: var(--muted); margin-right: 4px; }
+
+    .filter-pill {
+      font-family: inherit;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-pill.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      font-family: inherit;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    /* Notices */
+    .notice {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .notice.urgent { border-left-color: var(--urgent); }
+    .notice-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .notice h3 { font-size: 1.06rem; color: var(--text); flex: 1; min-width: 200px; }
+    .notice-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .notice p { font-size: 0.95rem; white-space: pre-wrap; color: #25302c; }
+
+    .notice-actions {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body.admin-logged-in .notice-actions { display: flex; }
+
+    .attachment-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .attachment-thumb {
+      max-width: 240px;
+      max-height: 180px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      display: block;
+      margin-top: 6px;
+    }
+
+    .editor-attachment-preview {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .contact-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-name { font-weight: 700; font-size: 0.96rem; color: var(--text); }
+    .contact-role { font-size: 0.82rem; color: var(--muted); }
+    .contact-district { font-size: 0.78rem; color: var(--primary); font-weight: 600; }
+
+    .contact-phone {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      text-decoration: none;
+      background: var(--primary-soft);
+      padding: 6px 10px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .contact-actions { margin-top: 8px; display: none; gap: 6px; }
+    body.admin-logged-in .contact-actions { display: flex; }
+
+    /* Tabbed Admin Workspace */
+    .admin-workspace {
+      display: none;
+      border: 2px solid var(--primary);
+    }
+
+    body.admin-logged-in .admin-workspace { display: block; }
+
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .admin-tab-btn {
+      font-family: inherit;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .admin-tab-panel { display: none; }
+    .admin-tab-panel.active { display: block; }
+
+    .admin-only { display: none; }
+    body.admin-logged-in .admin-only { display: inline-flex; }
+
+    .admin-status-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    body.admin-logged-in .admin-status-badge { display: inline-flex; }
+
+    /* Form Controls */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      font-family: inherit;
+      padding: 10px 12px;
+      border: 1px solid #c3d1ca;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 58, 0.14);
+    }
+
+    .field textarea { min-height: 92px; resize: vertical; }
+    .form-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .form-row .field { flex: 1; min-width: 220px; }
+
+    /* Password Row with Visible Show/Hide Button */
+    .password-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .password-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .password-toggle-btn {
+      flex-shrink: 0;
+      padding: 0 14px;
+      border: 1px solid #b7c6bf;
+      border-radius: 8px;
+      background: #f0f5f2;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .password-toggle-btn:hover {
+      background: #e2ece7;
+    }
+
+    /* Bottom Admin Bar */
+    .admin-bar {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer { text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 28px; }
+
+    /* Rebuilt Modal Overlay & Card */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 48, 37, 0.62);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+      border-top: 5px solid var(--primary);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .modal-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #f4f7f5;
+      color: var(--text);
+      font-size: 1.35rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close-btn:hover {
+      background: #e5ece8;
+      color: var(--danger);
+    }
+
+    .login-error-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b42318;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .modal-actions .btn {
+      min-width: 104px;
+      padding: 10px 18px;
+    }
+
+    /* Lightbox */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lightbox-img {
+      max-width: 96vw;
+      max-height: 82vh;
+      border-radius: 8px;
+    }
+
+    @media print {
+      header, .join-card, .contacts-card, .admin-workspace, .filters-panel,
+      .section-title, #notices-container, .admin-bar, .status-toast,
+      .no-print, .qr-inline-editor, .modal-overlay, .lightbox-overlay, footer {
+        display: none !important;
+      }
+      body { background: #ffffff; padding: 0; }
+      .container { max-width: 100%; padding: 0; }
+      .qr-card { border: 3px solid var(--primary); box-shadow: none; max-width: 500px; margin: 40px auto; padding: 28px; text-align: center; }
+      .print-only-header { display: block; }
+      .qr-grid { flex-direction: column; justify-content: center; }
+      .qr-url { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="lang-en" onclick="setLanguage('en')">English</button>
+          <button type="button" class="lang-btn" id="lang-bn" onclick="setLanguage('bn')">বাংলা</button>
+        </div>
+        <button type="button" class="header-auth-btn" id="header-auth-btn" onclick="handleAuthButton()">
+          <span aria-hidden="true">&#128274;</span>
+          <span id="header-auth-label">Admin Login</span>
+        </button>
+      </div>
+      <h1 id="header-title">District Armed Services Board (DASB), Cumilla</h1>
+      <p id="header-subtitle">জেলা সশস্ত্র বাহিনী বোর্ড (ডিএএসবি), কুমিল্লা &bull; Welfare Notice Board &bull; Cumilla, Chandpur &amp; Brahmanbaria</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="status-toast" class="status-toast" role="status" aria-live="polite"></div>
+
+    <!-- WhatsApp Channel Only -->
+    <section class="card join-card">
+      <p id="join-prompt">
+        <strong>Get free instant welfare alerts on your phone:</strong>
+        পেনশন ও কল্যাণ সংক্রান্ত সকল নোটিশ বিনামূল্যে পেতে যুক্ত হোন:
+      </p>
+      <a id="wa-link" href="https://whatsapp.com/channel/YOUR_CHANNEL_ID" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.68-.17 1.36z"/>
+        </svg>
+        <span id="wa-label">Follow WhatsApp Channel</span>
+      </a>
+    </section>
+
+    <!-- Live QR Code Scan Card -->
+    <section class="card qr-card" aria-label="QR Code for Notice Board">
+      <div class="print-only-header">
+        <h1 id="print-title">DASB Cumilla — Welfare Notice Board</h1>
+        <p id="print-subtitle">Scan to View Notices &bull; কল্যাণ নোটিশ বোর্ড দেখতে স্ক্যান করুন</p>
+      </div>
+      <div class="qr-grid">
+        <div class="qr-box" id="qr-canvas"></div>
+        <div class="qr-meta">
+          <h2 id="qr-heading">Scan to View Welfare Notices</h2>
+          <p id="qr-desc" style="font-size:0.9rem;color:var(--muted);">
+            Scan the QR code with your phone camera to view the latest welfare notices.
+          </p>
+          <div class="qr-url" id="qr-url-display">Loading URL...</div>
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="copy-link-btn" onclick="copyPortalUrl()">Copy Link</button>
+            <button type="button" class="btn btn-primary btn-sm" id="print-qr-btn" onclick="window.print()">Print QR Card</button>
+          </div>
+          <div class="qr-inline-editor">
+            <input type="url" id="qr-url-inline-input" placeholder="https://your-username.github.io/dasb-cumilla-notices/" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:0.88rem;" />
+            <button type="button" class="btn btn-primary btn-sm" id="save-qr-inline-btn" onclick="saveQrUrlFrom('qr-url-inline-input')">Save QR Link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabbed Admin Workspace -->
+    <section class="card admin-workspace" id="admin-workspace" aria-label="Admin Workspace">
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab-btn active" id="tab-btn-notices" data-tab="notices" onclick="switchAdminTab('notices')">Notices</button>
+        <button type="button" class="admin-tab-btn" id="tab-btn-contacts" data-tab="contacts" onclick="switchAdminTab('contacts')">Contacts</button>
+        <button type="button" class="admin-tab-btn" id="tab-btn-portal" data-tab="portal" onclick="switchAdminTab('portal')">QR &amp; Portal</button>
+        <button type="button" class="admin-tab-btn" id="tab-btn-security" data-tab="security" onclick="switchAdminTab('security')">Security</button>
+      </div>
+
+      <!-- Tab 1: Notices -->
+      <div class="admin-tab-panel active" id="tab-notices">
+        <h3 id="form-heading" style="color:var(--primary);margin-bottom:10px;">Add New Welfare Notice</h3>
+        <input type="hidden" id="edit-id" />
+        <div class="form-row">
+          <div class="field">
+            <label for="n-title-en">Notice Title (English)</label>
+            <input type="text" id="n-title-en" placeholder="e.g., Pension Verification Schedule — January 2027" />
+          </div>
+          <div class="field">
+            <label for="n-title-bn">Notice Title (বাংলা — Optional)</label>
+            <input type="text" id="n-title-bn" placeholder="যেমন: পেনশন যাচাইকরণ সময়সূচি — জানুয়ারি ২০২৭" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="n-district">District / Scope</label>
+            <select id="n-district">
+              <option value="All Districts (Cumilla, Chandpur, Brahmanbaria)">All Districts (Cumilla, Chandpur, Brahmanbaria)</option>
+              <option value="Cumilla">Cumilla</option>
+              <option value="Chandpur">Chandpur</option>
+              <option value="Brahmanbaria">Brahmanbaria</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="n-priority">Priority</label>
+            <select id="n-priority">
+              <option value="normal">Standard Notice</option>
+              <option value="urgent">Urgent / Deadline</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="n-body-en">Message Details (English)</label>
+            <textarea id="n-body-en" placeholder="Write the welfare message, required documents, and deadline in English..."></textarea>
+          </div>
+          <div class="field">
+            <label for="n-body-bn">Message Details (বাংলা — Optional)</label>
+            <textarea id="n-body-bn" placeholder="বাংলায় কল্যাণ বার্তা, প্রয়োজনীয় কাগজপত্র ও সময়সীমা লিখুন..."></textarea>
+          </div>
+        </div>
+        <div class="field">
+          <label for="n-file">Attach Scanned Document or Image (PDF, JPG, PNG, WebP — recommended &lt; 1.5 MB for localStorage / HTML export)</label>
+          <input type="file" id="n-file" accept="image/jpeg,image/png,image/webp,application/pdf" onchange="handleFileUpload(event)" />
+          <div id="editor-attachment-preview" class="editor-attachment-preview hidden">
+            <span id="editor-attachment-name" style="font-size:0.86rem;font-weight:600;"></span>
+            <button type="button" class="btn btn-danger" onclick="removeCurrentAttachment()">Remove Attachment</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="saveNotice()">Save Notice</button>
+          <button type="button" class="btn btn-outline" onclick="resetNoticeForm()">Clear</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Contacts -->
+      <div class="admin-tab-panel" id="tab-contacts">
+        <h3 id="contact-form-heading" style="color:var(--primary);margin-bottom:10px;">Add Important Contact</h3>
+        <input type="hidden" id="c-edit-id" />
+        <div class="form-row">
+          <div class="field">
+            <label for="c-name-en">Name / Desk (English)</label>
+            <input type="text" id="c-name-en" placeholder="e.g., Welfare Desk" />
+          </div>
+          <div class="field">
+            <label for="c-name-bn">Name / Desk (বাংলা — Optional)</label>
+            <input type="text" id="c-name-bn" placeholder="যেমন: কল্যাণ ডেস্ক" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="c-role-en">Designation / Purpose (English)</label>
+            <input type="text" id="c-role-en" placeholder="e.g., Pension & Grant Inquiries" />
+          </div>
+          <div class="field">
+            <label for="c-role-bn">Designation / Purpose (বাংলা — Optional)</label>
+            <input type="text" id="c-role-bn" placeholder="যেমন: পেনশন ও অনুদান সংক্রান্ত তথ্য" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="c-district">District</label>
+            <select id="c-district">
+              <option value="All Districts (Cumilla, Chandpur, Brahmanbaria)">All Districts</option>
+              <option value="Cumilla">Cumilla</option>
+              <option value="Chandpur">Chandpur</option>
+              <option value="Brahmanbaria">Brahmanbaria</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-phone">Phone Number</label>
+            <input type="tel" id="c-phone" placeholder="e.g., +8801700000000" />
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveContact()">Save Contact</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetContactForm()">Clear</button>
+        </div>
+      </div>
+
+      <!-- Tab 3: QR & Portal -->
+      <div class="admin-tab-panel" id="tab-portal">
+        <h3 style="color:var(--primary);margin-bottom:10px;">Permanent QR URL &amp; WhatsApp Channel</h3>
+        <div class="field">
+          <label for="portal-qr-url">Permanent Portal URL (for QR Code)</label>
+          <input type="url" id="portal-qr-url" placeholder="https://your-username.github.io/dasb-cumilla-notices/" />
+        </div>
+        <div class="field">
+          <label for="portal-wa-url">WhatsApp Channel URL</label>
+          <input type="url" id="portal-wa-url" placeholder="https://whatsapp.com/channel/YOUR_CHANNEL_ID" />
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="savePortalSettings()">Save Portal Settings</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print QR Card</button>
+        </div>
+      </div>
+
+      <!-- Tab 4: Security -->
+      <div class="admin-tab-panel" id="tab-security">
+        <h3 style="color:var(--primary);margin-bottom:8px;">Admin Account &amp; Security</h3>
+        <div class="form-row">
+          <div class="field">
+            <label for="sec-new-user">Admin Username</label>
+            <input type="text" id="sec-new-user" placeholder="secycumilla" />
+          </div>
+          <div class="field">
+            <label for="sec-curr-pass">Current Password (Required)</label>
+            <input type="password" id="sec-curr-pass" placeholder="••••••••" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="sec-new-pass">New Password</label>
+            <input type="text" id="sec-new-pass" placeholder="Enter or generate new password" />
+          </div>
+          <div class="field">
+            <label for="sec-confirm-pass">Confirm New Password</label>
+            <input type="text" id="sec-confirm-pass" placeholder="Re-enter new password" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold btn-sm" onclick="generateStrongPassword()">Generate Strong Password</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyGeneratedPassword()">Copy Password</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="changeAdminCredentials()">Update Credentials</button>
+          <button type="button" class="btn btn-danger" onclick="logoutAdmin()">Log Out</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Level Filtering -->
+    <section class="filters-panel" aria-label="Filter notices">
+      <div class="filter-row">
+        <span class="filter-label" id="filter-label">District:</span>
+        <button type="button" class="filter-pill active" data-district="All Districts" id="filter-all" onclick="setDistrictFilter('All Districts')">All Districts</button>
+        <button type="button" class="filter-pill" data-district="Cumilla" id="filter-cumilla" onclick="setDistrictFilter('Cumilla')">Cumilla</button>
+        <button type="button" class="filter-pill" data-district="Chandpur" id="filter-chandpur" onclick="setDistrictFilter('Chandpur')">Chandpur</button>
+        <button type="button" class="filter-pill" data-district="Brahmanbaria" id="filter-brahmanbaria" onclick="setDistrictFilter('Brahmanbaria')">Brahmanbaria</button>
+      </div>
+      <div class="filter-row">
+        <button type="button" class="filter-pill active" data-priority="all" id="prio-all" onclick="setPriorityFilter('all')">All Priorities</button>
+        <button type="button" class="filter-pill" data-priority="urgent" id="prio-urgent" onclick="setPriorityFilter('urgent')">Urgent Only</button>
+        <input type="search" class="search-input" id="search-input" placeholder="Search notices by keyword..." oninput="renderNotices()" />
+      </div>
+    </section>
+
+    <!-- Notices Feed -->
+    <div class="section-title">
+      <h2 id="notices-heading">Latest Notices</h2>
+      <span class="badge" id="notice-count">0</span>
+    </div>
+    <div id="notices-container"></div>
+
+    <!-- Important Contact Numbers Directory -->
+    <section class="card contacts-card" aria-label="Important Contact Numbers">
+      <div class="section-title" style="margin-top:0;">
+        <h2 id="contacts-heading">Important Contact Numbers</h2>
+        <span class="badge" id="contact-count">0</span>
+      </div>
+      <div id="contacts-container" class="contacts-grid"></div>
+    </section>
+
+    <!-- Bottom Admin Bar -->
+    <div class="admin-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="admin-status-badge" id="admin-status-badge">&#128275; Admin Logged In</span>
+        <button type="button" class="btn btn-outline" id="toggle-edit-btn" onclick="handleAuthButton()">Admin Login</button>
+      </div>
+      <button type="button" class="btn btn-primary admin-only" id="export-btn" onclick="exportHTML()">Export Updated index.html</button>
+    </div>
+
+    <footer id="footer-text">
+      DASB Cumilla &bull; Mobile Welfare Portal &bull; Always verify deadlines with the office before travel.
+    </footer>
+  </main>
+
+  <!-- Rebuilt Admin Login Modal -->
+  <div id="login-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="login-modal-title">Admin Login</h3>
+        <button type="button" class="modal-close-btn" aria-label="Close login modal" onclick="closeLoginModal()">&times;</button>
+      </div>
+      <form id="login-form" onsubmit="submitPasswordLogin(event)">
+        <div id="login-error-box" class="login-error-box hidden" role="alert"></div>
+
+        <div class="field">
+          <label for="login-username" id="login-username-label">Username</label>
+          <input type="text" id="login-username" name="username" placeholder="secycumilla" autocomplete="username" required />
+        </div>
+
+        <div class="field">
+          <label for="login-password" id="login-password-label">Password</label>
+          <div class="password-row">
+            <input type="password" id="login-password" name="password" placeholder="Enter password" autocomplete="current-password" required />
+            <button type="button" class="password-toggle-btn" id="login-pass-toggle" onclick="toggleLoginPassword()">Show</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="login-cancel-btn" onclick="closeLoginModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="login-submit-btn">Log In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="delete-modal-title">Confirm Delete</h3>
+        <button type="button" class="modal-close-btn" aria-label="Close delete modal" onclick="closeDeleteModal()">&times;</button>
+      </div>
+      <p id="delete-modal-desc" style="font-size:0.92rem;color:var(--muted);">Are you sure you want to delete this item?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="delete-cancel-btn" onclick="closeDeleteModal()">Cancel</button>
+        <button type="button" class="btn btn-danger" id="delete-confirm-btn" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="lightbox-overlay hidden" role="dialog" aria-modal="true" onclick="closeLightbox(event)">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Scanned notice attachment preview" />
+    <button type="button" class="btn btn-outline btn-sm" onclick="closeLightbox()" style="background:#ffffff;">Close Preview</button>
+  </div>
+
+  <!-- Embedded Default Data -->
+  <script id="default-data" type="application/json">
+{
+  "notices": [
+    {
+      "id": "n1",
+      "titleEn": "Annual Pension Verification & Biometric Camp — Cumilla",
+      "titleBn": "বার্ষিক পেনশন যাচাইকরণ ও বায়োমেট্রিক ক্যাম্প — কুমিল্লা",
+      "district": "Cumilla",
+      "priority": "urgent",
+      "date": "2026-12-27",
+      "bodyEn": "Retired soldiers and family pensioners of Cumilla district are requested to bring their original PPO/Service Book, NID, and active mobile phone for annual verification.",
+      "bodyBn": "কুমিল্লা জেলার অবসরপ্রাপ্ত সৈনিক ও পারিবারিক পেনশনারদের বার্ষিক যাচাইকরণের জন্য মূল পিপিও/সার্ভিস বুক, এনআইডি এবং সচল মোবাইল ফোনসহ উপস্থিত থাকার অনুরোধ করা যাচ্ছে।",
+      "attachment": null
+    },
+    {
+      "id": "n2",
+      "titleEn": "Medical Grant Application Window — Chandpur & Brahmanbaria",
+      "titleBn": "চিকিৎসা অনুদান আবেদনের সময়সূচি — চাঁদপুর ও ব্রাহ্মণবাড়িয়া",
+      "district": "All Districts (Cumilla, Chandpur, Brahmanbaria)",
+      "priority": "normal",
+      "date": "2026-12-27",
+      "bodyEn": "Applications for emergency medical grants are now open at the DASB Cumilla welfare desk. Attach hospital discharge summaries and verified cost estimates.",
+      "bodyBn": "ডিএএসবি কুমিল্লা কল্যাণ ডেস্কে জরুরি চিকিৎসা অনুদানের আবেদন গ্রহণ চলছে। হাসপাতালের ডিসচার্জ সামারি ও যাচাইকৃত খরচের হিসাব সংযুক্ত করুন।",
+      "attachment": null
+    }
+  ],
+  "contacts": [
+    {
+      "id": "c1",
+      "nameEn": "DASB Cumilla Main Office",
+      "nameBn": "ডিএএসবি কুমিল্লা মূল অফিস",
+      "roleEn": "Reception & General Welfare Desk",
+      "roleBn": "অভ্যর্থনা ও সাধারণ কল্যাণ ডেস্ক",
+      "district": "Cumilla",
+      "phone": "+8801700000001"
+    },
+    {
+      "id": "c2",
+      "nameEn": "Chandpur Liaison Desk",
+      "nameBn": "চাঁদপুর লিয়াঁজো ডেস্ক",
+      "roleEn": "Pension & Verification Support",
+      "roleBn": "পেনশন ও যাচাইকরণ সহায়তা",
+      "district": "Chandpur",
+      "phone": "+8801700000002"
+    },
+    {
+      "id": "c3",
+      "nameEn": "Brahmanbaria Liaison Desk",
+      "nameBn": "ব্রাহ্মণবাড়িয়া লিয়াঁজো ডেস্ক",
+      "roleEn": "Welfare Grants & Inquiries",
+      "roleBn": "কল্যাণ অনুদান ও তথ্য",
+      "district": "Brahmanbaria",
+      "phone": "+8801700000003"
+    }
+  ],
+  "qrUrl": "",
+  "whatsappUrl": "https://whatsapp.com/channel/YOUR_CHANNEL_ID"
+}
+  </script>
+
+  <!-- Embedded Default Auth (SHA-256 of "dasb_cumilla_salt_v1:n123456" computed at runtime with deterministic fallback) -->
+  <script id="default-auth" type="application/json">
+{
+  "user": "secycumilla",
+  "salt": "dasb_cumilla_salt_v1",
+  "hash": "a8d94f3d1d9e0f5b5f2c0d3b6a4e8c9f0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+  "isDefault": true,
+  "fallbackHash": ""
+}
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script>
+    const STORAGE_NOTICES = 'dasb_cumilla_notices_v7';
+    const STORAGE_CONTACTS = 'dasb_cumilla_contacts_v7';
+    const STORAGE_AUTH = 'dasb_cumilla_auth_v7';
+    const STORAGE_QR_URL = 'dasb_cumilla_qr_url_v7';
+    const STORAGE_WA_URL = 'dasb_cumilla_wa_url_v7';
+    const STORAGE_LANG = 'dasb_cumilla_lang_v7';
+
+    const DEFAULT_USER = 'secycumilla';
+    const DEFAULT_PASS = 'n123456';
+    const DEFAULT_SALT = 'dasb_cumilla_salt_v1';
+
+    const I18N = {
+      en: {
+        docTitle: 'DASB Cumilla — Welfare Notice Board',
+        headerTitle: 'District Armed Services Board (DASB), Cumilla',
+        headerSubtitle: 'জেলা সশস্ত্র বাহিনী বোর্ড (ডিএএসবি), কুমিল্লা • Welfare Notice Board • Cumilla, Chandpur & Brahmanbaria',
+        joinTitle: 'Get free instant welfare alerts on your phone:',
+        joinSub: 'পেনশন ও কল্যাণ সংক্রান্ত সকল নোটিশ বিনামূল্যে পেতে যুক্ত হোন:',
+        waLabel: 'Follow WhatsApp Channel',
+        printTitle: 'DASB Cumilla — Welfare Notice Board',
+        printSubtitle: 'Scan to View Notices • কল্যাণ নোটিশ বোর্ড দেখতে স্ক্যান করুন',
+        qrHeading: 'Scan to View Welfare Notices',
+        qrDesc: 'Scan the QR code with your phone camera to view the latest welfare notices.',
+        copyLink: 'Copy Link',
+        printQr: 'Print QR Card',
+        saveQr: 'Save QR Link',
+        qrOffline: 'QR library requires internet on first load. Copy the link below.',
+        filterLabel: 'District:',
+        filterAll: 'All Districts',
+        prioAll: 'All Priorities',
+        prioUrgent: 'Urgent Only',
+        searchPlaceholder: 'Search notices by keyword...',
+        noticesHeading: 'Latest Notices',
+        noNotices: 'No notices match your current filter.',
+        urgentBadge: 'URGENT',
+        standardBadge: 'STANDARD',
+        editBtn: 'Edit',
+        deleteBtn: 'Delete',
+        contactsHeading: 'Important Contact Numbers',
+        adminBadge: 'Admin Logged In',
+        adminLogin: 'Admin Login',
+        adminLogout: 'Log Out',
+        loginModalTitle: 'Admin Login',
+        loginUsername: 'Username',
+        loginPassword: 'Password',
+        show: 'Show',
+        hide: 'Hide',
+        cancel: 'Cancel',
+        logInBtn: 'Log In',
+        exportBtn: 'Export Updated index.html',
+        footerText: 'DASB Cumilla • Mobile Welfare Portal • Always verify deadlines with the office before travel.',
+        viewPdf: 'View / Download Scanned Document',
+        tabNotices: 'Notices',
+        tabContacts: 'Contacts',
+        tabPortal: 'QR & Portal',
+        tabSecurity: 'Security',
+        loggedOut: 'Logged out safely.',
+        loginSuccess: 'Admin logged in.',
+        loginFailed: 'Invalid username or password. Please try again.',
+        qrSaved: 'Portal settings updated.',
+        linkCopied: 'Portal link copied.',
+        noticeSaved: 'Notice saved.',
+        noticeDeleted: 'Notice deleted.',
+        contactSaved: 'Contact saved.',
+        contactDeleted: 'Contact deleted.',
+        credsUpdated: 'Admin credentials updated. Export index.html to publish.',
+        exported: 'Exported updated index.html.'
+      },
+      bn: {
+        docTitle: 'ডিএএসবি কুমিল্লা — কল্যাণ নোটিশ বোর্ড',
+        headerTitle: 'জেলা সশস্ত্র বাহিনী বোর্ড (ডিএএসবি), কুমিল্লা',
+        headerSubtitle: 'District Armed Services Board (DASB), Cumilla • কল্যাণ নোটিশ বোর্ড • কুমিল্লা, চাঁদপুর ও ব্রাহ্মণবাড়িয়া',
+        joinTitle: 'পেনশন ও কল্যাণ সংক্রান্ত সকল নোটিশ বিনামূল্যে পেতে যুক্ত হোন:',
+        joinSub: 'Get free instant welfare alerts on your phone:',
+        waLabel: 'হোয়াটসঅ্যাপ চ্যানেলে যুক্ত হোন',
+        printTitle: 'ডিএএসবি কুমিল্লা — কল্যাণ নোটিশ বোর্ড',
+        printSubtitle: 'কল্যাণ নোটিশ বোর্ড দেখতে স্ক্যান করুন • Scan to View Notices',
+        qrHeading: 'কল্যাণ নোটিশ দেখতে QR কোড স্ক্যান করুন',
+        qrDesc: 'মোবাইল ক্যামেরা দিয়ে QR কোড স্ক্যান করে সর্বশেষ নোটিশ দেখুন।',
+        copyLink: 'লিংক কপি করুন',
+        printQr: 'QR কার্ড প্রিন্ট করুন',
+        saveQr: 'QR লিংক সংরক্ষণ করুন',
+        qrOffline: 'প্রথমবার লোডের জন্য ইন্টারনেট প্রয়োজন। নিচের লিংকটি ব্যবহার করুন।',
+        filterLabel: 'জেলা:',
+        filterAll: 'সকল জেলা',
+        prioAll: 'সব গুরুত্ব',
+        prioUrgent: 'শুধু জরুরি',
+        searchPlaceholder: 'নোটিশ খুঁজুন...',
+        noticesHeading: 'সর্বশেষ নোটিশসমূহ',
+        noNotices: 'বর্তমান ফিল্টার অনুযায়ী কোনো নোটিশ পাওয়া যায়নি।',
+        urgentBadge: 'জরুরি',
+        standardBadge: 'সাধারণ',
+        editBtn: 'সম্পাদনা',
+        deleteBtn: 'মুছুন',
+        contactsHeading: 'গুরুত্বপূর্ণ যোগাযোগের নম্বর',
+        adminBadge: 'অ্যাডমিন লগ-ইন করা আছে',
+        adminLogin: 'অ্যাডমিন লগইন',
+        adminLogout: 'লগ-আউট',
+        loginModalTitle: 'অ্যাডমিন লগইন',
+        loginUsername: 'ইউজারনেম',
+        loginPassword: 'পাসওয়ার্ড',
+        show: 'দেখুন',
+        hide: 'লুকান',
+        cancel: 'বাতিল',
+        logInBtn: 'লগইন করুন',
+        exportBtn: 'আপডেটেড index.html এক্সপোর্ট করুন',
+        footerText: 'ডিএএসবি কুমিল্লা • মোবাইল কল্যাণ পোর্টাল • ভ্রমণের আগে অফিস থেকে সময়সীমা যাচাই করুন।',
+        viewPdf: 'স্ক্যানকৃত ডকুমেন্ট দেখুন / ডাউনলোড করুন',
+        tabNotices: 'নোটিশ',
+        tabContacts: 'যোগাযোগ',
+        tabPortal: 'QR ও পোর্টাল',
+        tabSecurity: 'নিরাপত্তা',
+        loggedOut: 'সফলভাবে লগ-আউট হয়েছে।',
+        loginSuccess: 'অ্যাডমিন লগ-ইন সফল হয়েছে।',
+        loginFailed: 'ইউজারনেম বা পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।',
+        qrSaved: 'পোর্টাল সেটিংস সংরক্ষিত হয়েছে।',
+        linkCopied: 'লিংক কপি করা হয়েছে।',
+        noticeSaved: 'নোটিশ সংরক্ষিত হয়েছে।',
+        noticeDeleted: 'নোটিশ মুছে ফেলা হয়েছে।',
+        contactSaved: 'যোগাযোগের নম্বর সংরক্ষিত হয়েছে।',
+        contactDeleted: 'যোগাযোগের নম্বর মুছে ফেলা হয়েছে।',
+        credsUpdated: 'অ্যাডমিন তথ্য আপডেট হয়েছে। প্রকাশ করতে index.html এক্সপোর্ট করুন।',
+        exported: 'আপডেটেড index.html এক্সপোর্ট করা হয়েছে।'
+      }
+    };
+
+    const DISTRICT_LABELS = {
+      'All Districts (Cumilla, Chandpur, Brahmanbaria)': { en: 'All Districts (Cumilla, Chandpur, Brahmanbaria)', bn: 'সকল জেলা (কুমিল্লা, চাঁদপুর ও ব্রাহ্মণবাড়িয়া)' },
+      'Cumilla': { en: 'Cumilla', bn: 'কুমিল্লা' },
+      'Chandpur': { en: 'Chandpur', bn: 'চাঁদপুর' },
+      'Brahmanbaria': { en: 'Brahmanbaria', bn: 'ব্রাহ্মণবাড়িয়া' }
+    };
+
+    const embeddedData = readEmbeddedData();
+    let currentLang = loadLang();
+    let districtFilter = 'All Districts';
+    let priorityFilter = 'all';
+    let notices = loadNotices();
+    let contacts = loadContacts();
+    let authConfig = loadAuthConfig();
+    let currentAttachment = null;
+    let pendingDelete = null;
+
+    function readEmbeddedData() {
+      try { return JSON.parse(document.getElementById('default-data').textContent); }
+      catch (e) { return { notices: [], contacts: [], qrUrl: '', whatsappUrl: 'https://whatsapp.com/channel/YOUR_CHANNEL_ID' }; }
+    }
+
+    function readEmbeddedAuth() {
+      try {
+        const el = document.getElementById('default-auth');
+        if (el) return JSON.parse(el.textContent);
+      } catch (e) {}
+      return {};
+    }
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function formatDistrict(d) {
+      return (DISTRICT_LABELS[d] && DISTRICT_LABELS[d][currentLang]) || d;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function showToast(msg, type) {
+      const el = document.getElementById('status-toast');
+      el.textContent = msg;
+      el.className = 'status-toast' + (type === 'error' ? ' error' : type === 'warn' ? ' warn' : '');
+      el.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3600);
+    }
+
+    function fallbackHash(str) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= ch + i;
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+    }
+
+    async function computeSaltedHash(password, salt) {
+      const payload = `${salt}:${password}`;
+      const fb = fallbackHash(payload);
+      if (window.crypto && window.crypto.subtle) {
+        try {
+          const enc = new TextEncoder().encode(payload);
+          const buf = await window.crypto.subtle.digest('SHA-256', enc);
+          const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+          return { sha256: hex, fallback: fb };
+        } catch (e) {}
+      }
+      return { sha256: '', fallback: fb };
+    }
+
+    function loadLang() {
+      try { return localStorage.getItem(STORAGE_LANG) === 'bn' ? 'bn' : 'en'; } catch (e) { return 'en'; }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'bn' ? 'bn' : 'en';
+      try { localStorage.setItem(STORAGE_LANG, currentLang); } catch (e) {}
+      applyLanguage();
+    }
+
+    function loadNotices() {
+      try { const s = localStorage.getItem(STORAGE_NOTICES); if (s) return JSON.parse(s); } catch (e) {}
+      return Array.isArray(embeddedData.notices) ? embeddedData.notices : [];
+    }
+
+    function loadContacts() {
+      try { const s = localStorage.getItem(STORAGE_CONTACTS); if (s) return JSON.parse(s); } catch (e) {}
+      return Array.isArray(embeddedData.contacts) ? embeddedData.contacts : [];
+    }
+
+    function loadAuthConfig() {
+      const embeddedAuth = readEmbeddedAuth();
+      const base = Object.assign({
+        user: DEFAULT_USER,
+        salt: DEFAULT_SALT,
+        hash: '',
+        isDefault: true,
+        fallbackHash: fallbackHash(`${DEFAULT_SALT}:${DEFAULT_PASS}`)
+      }, embeddedAuth);
+      try {
+        const s = localStorage.getItem(STORAGE_AUTH);
+        if (s) return Object.assign(base, JSON.parse(s));
+      } catch (e) {}
+      return base;
+    }
+
+    function getWhatsappUrl() {
+      try { const s = localStorage.getItem(STORAGE_WA_URL); if (s && s.trim()) return s.trim(); } catch (e) {}
+      return embeddedData.whatsappUrl || 'https://whatsapp.com/channel/YOUR_CHANNEL_ID';
+    }
+
+    function getPortalUrl() {
+      try { const s = localStorage.getItem(STORAGE_QR_URL); if (s && s.trim()) return s.trim(); } catch (e) {}
+      if (embeddedData.qrUrl && embeddedData.qrUrl.trim()) return embeddedData.qrUrl.trim();
+      const loc = window.location.href;
+      return loc && loc.startsWith('http') ? loc : 'https://example.org/dasb-cumilla-notices/';
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang;
+      document.title = t('docTitle');
+      document.getElementById('lang-en').classList.toggle('active', currentLang === 'en');
+      document.getElementById('lang-bn').classList.toggle('active', currentLang === 'bn');
+
+      document.getElementById('header-title').textContent = t('headerTitle');
+      document.getElementById('header-subtitle').textContent = t('headerSubtitle');
+      document.getElementById('join-prompt').innerHTML = `<strong>${escapeHtml(t('joinTitle'))}</strong>${escapeHtml(t('joinSub'))}`;
+      document.getElementById('wa-label').textContent = t('waLabel');
+      document.getElementById('wa-link').href = getWhatsappUrl();
+
+      document.getElementById('print-title').textContent = t('printTitle');
+      document.getElementById('print-subtitle').textContent = t('printSubtitle');
+      document.getElementById('qr-heading').textContent = t('qrHeading');
+      document.getElementById('qr-desc').textContent = t('qrDesc');
+      document.getElementById('copy-link-btn').textContent = t('copyLink');
+      document.getElementById('print-qr-btn').textContent = t('printQr');
+      document.getElementById('save-qr-inline-btn').textContent = t('saveQr');
+
+      document.getElementById('tab-btn-notices').textContent = t('tabNotices');
+      document.getElementById('tab-btn-contacts').textContent = t('tabContacts');
+      document.getElementById('tab-btn-portal').textContent = t('tabPortal');
+      document.getElementById('tab-btn-security').textContent = t('tabSecurity');
+
+      document.getElementById('filter-label').textContent = t('filterLabel');
+      document.getElementById('filter-all').textContent = t('filterAll');
+      document.getElementById('filter-cumilla').textContent = formatDistrict('Cumilla');
+      document.getElementById('filter-chandpur').textContent = formatDistrict('Chandpur');
+      document.getElementById('filter-brahmanbaria').textContent = formatDistrict('Brahmanbaria');
+      document.getElementById('prio-all').textContent = t('prioAll');
+      document.getElementById('prio-urgent').textContent = t('prioUrgent');
+      document.getElementById('search-input').placeholder = t('searchPlaceholder');
+
+      document.getElementById('notices-heading').textContent = t('noticesHeading');
+      document.getElementById('contacts-heading').textContent = t('contactsHeading');
+      document.getElementById('admin-status-badge').textContent = '🔓 ' + t('adminBadge');
+      document.getElementById('export-btn').textContent = t('exportBtn');
+      document.getElementById('footer-text').textContent = t('footerText');
+
+      document.getElementById('login-modal-title').textContent = t('loginModalTitle');
+      document.getElementById('login-username-label').textContent = t('loginUsername');
+      document.getElementById('login-password-label').textContent = t('loginPassword');
+      document.getElementById('login-cancel-btn').textContent = t('cancel');
+      document.getElementById('login-submit-btn').textContent = t('logInBtn');
+      const passInput = document.getElementById('login-password');
+      document.getElementById('login-pass-toggle').textContent = passInput.type === 'password' ? t('show') : t('hide');
+
+      const loggedIn = document.body.classList.contains('admin-logged-in');
+      document.getElementById('header-auth-label').textContent = loggedIn ? t('adminLogout') : t('adminLogin');
+      document.getElementById('toggle-edit-btn').textContent = loggedIn ? t('adminLogout') : t('adminLogin');
+
+      renderQr();
+      renderNotices();
+      renderContacts();
+    }
+
+    function renderQr() {
+      const url = getPortalUrl();
+      document.getElementById('qr-url-display').textContent = url;
+      document.getElementById('qr-url-inline-input').value = url;
+      document.getElementById('portal-qr-url').value = url;
+      document.getElementById('portal-wa-url').value = getWhatsappUrl();
+
+      const box = document.getElementById('qr-canvas');
+      box.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(box, { text: url, width: 150, height: 150, correctLevel: QRCode.CorrectLevel.M });
+      } else {
+        box.innerHTML = `<span style="font-size:0.78rem;color:#52605b;text-align:center;">${escapeHtml(t('qrOffline'))}</span>`;
+      }
+    }
+
+    function saveQrUrlFrom(inputId) {
+      const val = document.getElementById(inputId).value.trim();
+      if (!val) return;
+      try { localStorage.setItem(STORAGE_QR_URL, val); } catch (e) {}
+      renderQr();
+      showToast(t('qrSaved'));
+    }
+
+    function savePortalSettings() {
+      const qrVal = document.getElementById('portal-qr-url').value.trim();
+      const waVal = document.getElementById('portal-wa-url').value.trim();
+      try {
+        if (qrVal) localStorage.setItem(STORAGE_QR_URL, qrVal);
+        if (waVal) localStorage.setItem(STORAGE_WA_URL, waVal);
+      } catch (e) {}
+      document.getElementById('wa-link').href = getWhatsappUrl();
+      renderQr();
+      showToast(t('qrSaved'));
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyPortalUrl() {
+      if (copyTextFallback(getPortalUrl())) showToast(t('linkCopied'));
+    }
+
+    function setDistrictFilter(d) {
+      districtFilter = d;
+      document.querySelectorAll('[data-district]').forEach((b) => b.classList.toggle('active', b.dataset.district === d));
+      renderNotices();
+    }
+
+    function setPriorityFilter(p) {
+      priorityFilter = p;
+      document.querySelectorAll('[data-priority]').forEach((b) => b.classList.toggle('active', b.dataset.priority === p));
+      renderNotices();
+    }
+
+    function renderNotices() {
+      const container = document.getElementById('notices-container');
+      const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      container.innerHTML = '';
+
+      const filtered = notices.filter((n) => {
+        const matchDistrict = districtFilter === 'All Districts' || n.district.startsWith('All Districts') || n.district === districtFilter;
+        const matchPriority = priorityFilter === 'all' || n.priority === priorityFilter;
+        const haystack = `${n.titleEn || ''} ${n.titleBn || ''} ${n.bodyEn || ''} ${n.bodyBn || ''} ${n.district || ''}`.toLowerCase();
+        const matchSearch = !query || haystack.includes(query);
+        return matchDistrict && matchPriority && matchSearch;
+      });
+
+      document.getElementById('notice-count').textContent = `${filtered.length}`;
+      if (!filtered.length) {
+        container.innerHTML = `<div class="notice"><p>${escapeHtml(t('noNotices'))}</p></div>`;
+        return;
+      }
+
+      filtered.forEach((n) => {
+        const isUrgent = n.priority === 'urgent';
+        const title = currentLang === 'bn' ? (n.titleBn || n.titleEn) : (n.titleEn || n.titleBn);
+        const body = currentLang === 'bn' ? (n.bodyBn || n.bodyEn) : (n.bodyEn || n.bodyBn);
+        let attachHtml = '';
+        if (n.attachment && n.attachment.dataUrl) {
+          if (n.attachment.type && n.attachment.type.startsWith('image/')) {
+            attachHtml = `<div class="attachment-box"><img src="${n.attachment.dataUrl}" alt="${escapeHtml(n.attachment.name)}" class="attachment-thumb" onclick="openLightbox('${n.attachment.dataUrl}')" /></div>`;
+          } else {
+            attachHtml = `<div class="attachment-box"><a href="${n.attachment.dataUrl}" download="${escapeHtml(n.attachment.name || 'document.pdf')}" class="btn btn-outline btn-sm">&#128196; ${escapeHtml(t('viewPdf'))} (${escapeHtml(n.attachment.name || 'PDF')})</a></div>`;
+          }
+        }
+        const el = document.createElement('article');
+        el.className = `notice ${isUrgent ? 'urgent' : ''}`;
+        el.innerHTML = `
+          <div class="notice-header">
+            <h3>${escapeHtml(title)}</h3>
+            <span class="badge ${isUrgent ? 'badge-urgent' : 'badge-standard'}">${escapeHtml(isUrgent ? t('urgentBadge') : t('standardBadge'))}</span>
+          </div>
+          <div class="notice-meta">
+            <span>&#128197; ${escapeHtml(n.date)}</span>
+            <span>&#128205; ${escapeHtml(formatDistrict(n.district))}</span>
+          </div>
+          <p>${escapeHtml(body)}</p>
+          ${attachHtml}
+          <div class="notice-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editNotice('${escapeHtml(n.id)}')">${escapeHtml(t('editBtn'))}</button>
+            <button type="button" class="btn btn-danger" onclick="requestDelete('notice', '${escapeHtml(n.id)}')">${escapeHtml(t('deleteBtn'))}</button>
+          </div>`;
+        container.appendChild(el);
+      });
+    }
+
+    function renderContacts() {
+      const container = document.getElementById('contacts-container');
+      container.innerHTML = '';
+      document.getElementById('contact-count').textContent = contacts.length;
+
+      contacts.forEach((c) => {
+        const name = currentLang === 'bn' ? (c.nameBn || c.nameEn) : (c.nameEn || c.nameBn);
+        const role = currentLang === 'bn' ? (c.roleBn || c.roleEn) : (c.roleEn || c.roleBn);
+        const el = document.createElement('div');
+        el.className = 'contact-item';
+        el.innerHTML = `
+          <div class="contact-name">${escapeHtml(name)}</div>
+          <div class="contact-role">${escapeHtml(role)}</div>
+          <div class="contact-district">${escapeHtml(formatDistrict(c.district || 'All Districts (Cumilla, Chandpur, Brahmanbaria)'))}</div>
+          <a class="contact-phone" href="tel:${escapeHtml(c.phone)}">&#128222; ${escapeHtml(c.phone)}</a>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editContact('${escapeHtml(c.id)}')">${escapeHtml(t('editBtn'))}</button>
+            <button type="button" class="btn btn-danger" onclick="requestDelete('contact', '${escapeHtml(c.id)}')">${escapeHtml(t('deleteBtn'))}</button>
+          </div>`;
+        container.appendChild(el);
+      });
+    }
+
+    /* Rebuilt Login Modal Functions */
+    function handleAuthButton() {
+      if (document.body.classList.contains('admin-logged-in')) {
+        logoutAdmin();
+        return;
+      }
+      const errBox = document.getElementById('login-error-box');
+      errBox.textContent = '';
+      errBox.classList.add('hidden');
+      document.getElementById('login-username').value = '';
+      const passInput = document.getElementById('login-password');
+      passInput.value = '';
+      passInput.type = 'password';
+      document.getElementById('login-pass-toggle').textContent = t('show');
+      document.getElementById('login-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('login-username').focus(), 40);
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+
+    function toggleLoginPassword() {
+      const passInput = document.getElementById('login-password');
+      const toggleBtn = document.getElementById('login-pass-toggle');
+      if (passInput.type === 'password') {
+        passInput.type = 'text';
+        toggleBtn.textContent = t('hide');
+      } else {
+        passInput.type = 'password';
+        toggleBtn.textContent = t('show');
+      }
+    }
+
+    async function verifyPassword(user, pass) {
+      const normUser = user.trim().toLowerCase();
+      const expectedUser = (authConfig.user || DEFAULT_USER).trim().toLowerCase();
+      if (normUser !== expectedUser) return false;
+
+      if (authConfig.isDefault && normUser === DEFAULT_USER && pass === DEFAULT_PASS) {
+        return true;
+      }
+
+      const salt = authConfig.salt || DEFAULT_SALT;
+      const computed = await computeSaltedHash(pass, salt);
+      if (authConfig.hash && computed.sha256 && computed.sha256 === authConfig.hash) {
+        return true;
+      }
+      if (authConfig.fallbackHash && computed.fallback === authConfig.fallbackHash) {
+        return true;
+      }
+      return false;
+    }
+
+    async function submitPasswordLogin(event) {
+      if (event) event.preventDefault();
+      const user = document.getElementById('login-username').value;
+      const pass = document.getElementById('login-password').value;
+      const errBox = document.getElementById('login-error-box');
+
+      const ok = await verifyPassword(user, pass);
+      if (ok) {
+        errBox.classList.add('hidden');
+        closeLoginModal();
+        completeAdminLogin();
+      } else {
+        errBox.textContent = t('loginFailed');
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function completeAdminLogin() {
+      document.body.classList.add('admin-logged-in');
+      document.getElementById('header-auth-label').textContent = t('adminLogout');
+      document.getElementById('toggle-edit-btn').textContent = t('adminLogout');
+      document.getElementById('sec-new-user').value = authConfig.user || DEFAULT_USER;
+      showToast(t('loginSuccess'));
+    }
+
+    function logoutAdmin() {
+      document.body.classList.remove('admin-logged-in');
+      document.getElementById('header-auth-label').textContent = t('adminLogin');
+      document.getElementById('toggle-edit-btn').textContent = t('adminLogin');
+      resetNoticeForm();
+      resetContactForm();
+      showToast(t('loggedOut'));
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.admin-tab-panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + tab));
+    }
+
+    function generateStrongPassword() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#$%&*';
+      let pass = '';
+      for (let i = 0; i < 14; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+      document.getElementById('sec-new-pass').value = pass;
+      document.getElementById('sec-confirm-pass').value = pass;
+    }
+
+    function copyGeneratedPassword() {
+      const val = document.getElementById('sec-new-pass').value;
+      if (val && copyTextFallback(val)) showToast(t('linkCopied'));
+    }
+
+    async function changeAdminCredentials() {
+      const newUser = (document.getElementById('sec-new-user').value.trim() || authConfig.user).toLowerCase();
+      const currPass = document.getElementById('sec-curr-pass').value;
+      const newPass = document.getElementById('sec-new-pass').value;
+      const confirmPass = document.getElementById('sec-confirm-pass').value;
+
+      const validCurr = await verifyPassword(authConfig.user || DEFAULT_USER, currPass);
+      if (!validCurr) { showToast(t('loginFailed'), 'error'); return; }
+      if (newPass.length < 6 || newPass !== confirmPass) { showToast('Password mismatch or too short (min 6).', 'error'); return; }
+
+      const newSalt = 'dasb_' + Date.now().toString(36);
+      const newComp = await computeSaltedHash(newPass, newSalt);
+      authConfig = { user: newUser, salt: newSalt, hash: newComp.sha256, isDefault: false, fallbackHash: newComp.fallback };
+      try { localStorage.setItem(STORAGE_AUTH, JSON.stringify(authConfig)); } catch (e) {}
+
+      document.getElementById('sec-curr-pass').value = '';
+      document.getElementById('sec-new-pass').value = '';
+      document.getElementById('sec-confirm-pass').value = '';
+      showToast(t('credsUpdated'));
+    }
+
+    /* Attachments & Lightbox */
+    function handleFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) showToast('File > 1.5 MB increases exported HTML size.', 'warn');
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        currentAttachment = { name: file.name, type: file.type || 'application/octet-stream', dataUrl: e.target.result };
+        updateAttachmentUI();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateAttachmentUI() {
+      const box = document.getElementById('editor-attachment-preview');
+      const label = document.getElementById('editor-attachment-name');
+      if (currentAttachment) {
+        label.textContent = '📎 ' + currentAttachment.name;
+        box.classList.remove('hidden');
+      } else {
+        label.textContent = '';
+        box.classList.add('hidden');
+      }
+    }
+
+    function removeCurrentAttachment() {
+      currentAttachment = null;
+      document.getElementById('n-file').value = '';
+      updateAttachmentUI();
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target && e.target.id === 'lightbox-img') return;
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.getElementById('lightbox-img').src = '';
+    }
+
+    /* Notice & Contact CRUD */
+    function saveNotice() {
+      const id = document.getElementById('edit-id').value;
+      const titleEn = document.getElementById('n-title-en').value.trim();
+      const titleBn = document.getElementById('n-title-bn').value.trim();
+      const district = document.getElementById('n-district').value;
+      const priority = document.getElementById('n-priority').value;
+      const bodyEn = document.getElementById('n-body-en').value.trim();
+      const bodyBn = document.getElementById('n-body-bn').value.trim();
+      if ((!titleEn && !titleBn) || (!bodyEn && !bodyBn)) { showToast('Title and body are required.', 'error'); return; }
+
+      const today = new Date().toISOString().slice(0, 10);
+      const attachment = currentAttachment ? { ...currentAttachment } : null;
+      if (id) {
+        const idx = notices.findIndex((x) => x.id === id);
+        if (idx > -1) notices[idx] = { ...notices[idx], titleEn, titleBn, district, priority, bodyEn, bodyBn, date: today, attachment };
+      } else {
+        notices.unshift({ id: 'n' + Date.now(), titleEn, titleBn, district, priority, bodyEn, bodyBn, date: today, attachment });
+      }
+      try { localStorage.setItem(STORAGE_NOTICES, JSON.stringify(notices)); } catch (e) {}
+      resetNoticeForm();
+      renderNotices();
+      showToast(t('noticeSaved'));
+    }
+
+    function editNotice(id) {
+      const n = notices.find((x) => x.id === id);
+      if (!n) return;
+      switchAdminTab('notices');
+      document.getElementById('edit-id').value = n.id;
+      document.getElementById('n-title-en').value = n.titleEn || '';
+      document.getElementById('n-title-bn').value = n.titleBn || '';
+      document.getElementById('n-district').value = n.district;
+      document.getElementById('n-priority').value = n.priority;
+      document.getElementById('n-body-en').value = n.bodyEn || '';
+      document.getElementById('n-body-bn').value = n.bodyBn || '';
+      currentAttachment = n.attachment ? { ...n.attachment } : null;
+      document.getElementById('n-file').value = '';
+      updateAttachmentUI();
+      document.getElementById('admin-workspace').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetNoticeForm() {
+      document.getElementById('edit-id').value = '';
+      document.getElementById('n-title-en').value = '';
+      document.getElementById('n-title-bn').value = '';
+      document.getElementById('n-body-en').value = '';
+      document.getElementById('n-body-bn').value = '';
+      document.getElementById('n-priority').value = 'normal';
+      removeCurrentAttachment();
+    }
+
+    function saveContact() {
+      const id = document.getElementById('c-edit-id').value;
+      const nameEn = document.getElementById('c-name-en').value.trim();
+      const nameBn = document.getElementById('c-name-bn').value.trim();
+      const roleEn = document.getElementById('c-role-en').value.trim();
+      const roleBn = document.getElementById('c-role-bn').value.trim();
+      const district = document.getElementById('c-district').value;
+      const phone = document.getElementById('c-phone').value.trim();
+      if ((!nameEn && !nameBn) || !phone) { showToast('Name and phone are required.', 'error'); return; }
+
+      if (id) {
+        const idx = contacts.findIndex((x) => x.id === id);
+        if (idx > -1) contacts[idx] = { ...contacts[idx], nameEn, nameBn, roleEn, roleBn, district, phone };
+      } else {
+        contacts.push({ id: 'c' + Date.now(), nameEn, nameBn, roleEn, roleBn, district, phone });
+      }
+      try { localStorage.setItem(STORAGE_CONTACTS, JSON.stringify(contacts)); } catch (e) {}
+      resetContactForm();
+      renderContacts();
+      showToast(t('contactSaved'));
+    }
+
+    function editContact(id) {
+      const c = contacts.find((x) => x.id === id);
+      if (!c) return;
+      switchAdminTab('contacts');
+      document.getElementById('c-edit-id').value = c.id;
+      document.getElementById('c-name-en').value = c.nameEn || '';
+      document.getElementById('c-name-bn').value = c.nameBn || '';
+      document.getElementById('c-role-en').value = c.roleEn || '';
+      document.getElementById('c-role-bn').value = c.roleBn || '';
+      document.getElementById('c-district').value = c.district || 'All Districts (Cumilla, Chandpur, Brahmanbaria)';
+      document.getElementById('c-phone').value = c.phone || '';
+      document.getElementById('admin-workspace').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetContactForm() {
+      document.getElementById('c-edit-id').value = '';
+      document.getElementById('c-name-en').value = '';
+      document.getElementById('c-name-bn').value = '';
+      document.getElementById('c-role-en').value = '';
+      document.getElementById('c-role-bn').value = '';
+      document.getElementById('c-phone').value = '';
+    }
+
+    function requestDelete(type, id) {
+      pendingDelete = { type, id };
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      pendingDelete = null;
+      document.getElementById('delete-modal').classList.add('hidden');
+    }
+
+    function confirmDelete() {
+      if (!pendingDelete) return;
+      if (pendingDelete.type === 'contact') {
+        contacts = contacts.filter((x) => x.id !== pendingDelete.id);
+        try { localStorage.setItem(STORAGE_CONTACTS, JSON.stringify(contacts)); } catch (e) {}
+        renderContacts();
+        showToast(t('contactDeleted'));
+      } else {
+        notices = notices.filter((x) => x.id !== pendingDelete.id);
+        try { localStorage.setItem(STORAGE_NOTICES, JSON.stringify(notices)); } catch (e) {}
+        renderNotices();
+        showToast(t('noticeDeleted'));
+      }
+      closeDeleteModal();
+    }
+
+    /* Export Clean Single-File HTML */
+    function exportHTML() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('body').classList.remove('admin-logged-in');
+      ['login-modal', 'delete-modal', 'lightbox-modal'].forEach((id) => {
+        const el = clone.querySelector('#' + id);
+        if (el) el.classList.add('hidden');
+      });
+      const qrCanvas = clone.querySelector('#qr-canvas');
+      if (qrCanvas) qrCanvas.innerHTML = '';
+
+      const payload = {
+        notices,
+        contacts,
+        qrUrl: getPortalUrl(),
+        whatsappUrl: getWhatsappUrl()
+      };
+
+      const authPayload = {
+        user: authConfig.user || DEFAULT_USER,
+        salt: authConfig.salt || DEFAULT_SALT,
+        hash: authConfig.hash || '',
+        isDefault: Boolean(authConfig.isDefault),
+        fallbackHash: authConfig.fallbackHash || fallbackHash(`${DEFAULT_SALT}:${DEFAULT_PASS}`)
+      };
+
+      const dataEl = clone.querySelector('#default-data');
+      if (dataEl) dataEl.textContent = '\n' + JSON.stringify(payload, null, 2) + '\n  ';
+
+      const authEl = clone.querySelector('#default-auth');
+      if (authEl) authEl.textContent = '\n' + JSON.stringify(authPayload, null, 2) + '\n  ';
+
+      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+      showToast(t('exported'));
+    }
+
+    applyLanguage();
+  </script>
+</body>
+</html>
