@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DASB Cumilla — Welfare Notice Board</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f3f6f4;
@@ -688,7 +687,7 @@
     }
   </style>
 </head>
-<body>
+<body class="">
 
   <header>
     <div class="header-inner">
@@ -698,27 +697,24 @@
           <button type="button" class="lang-btn" id="lang-bn" onclick="setLanguage('bn')">বাংলা</button>
         </div>
         <button type="button" class="header-auth-btn" id="header-auth-btn" onclick="handleAuthButton()">
-          <span aria-hidden="true">&#128274;</span>
-          <span id="header-auth-label">Admin Login</span>
+          <span aria-hidden="true">🔒</span>
+          <span id="header-auth-label">Log Out</span>
         </button>
       </div>
       <h1 id="header-title">District Armed Services Board (DASB), Cumilla</h1>
-      <p id="header-subtitle">জেলা সশস্ত্র বাহিনী বোর্ড (ডিএএসবি), কুমিল্লা &bull; Welfare Notice Board &bull; Cumilla, Chandpur &amp; Brahmanbaria</p>
+      <p id="header-subtitle">জেলা সশস্ত্র বাহিনী বোর্ড (ডিএএসবি), কুমিল্লা • Welfare Notice Board • Cumilla, Chandpur &amp; Brahmanbaria</p>
     </div>
   </header>
 
   <main class="container">
-    <div id="status-toast" class="status-toast" role="status" aria-live="polite"></div>
+    <div id="status-toast" class="status-toast" role="status" aria-live="polite" style="display: none;">Contact saved.</div>
 
     <!-- WhatsApp Channel Only -->
     <section class="card join-card">
-      <p id="join-prompt">
-        <strong>Get free instant welfare alerts on your phone:</strong>
-        পেনশন ও কল্যাণ সংক্রান্ত সকল নোটিশ বিনামূল্যে পেতে যুক্ত হোন:
-      </p>
+      <p id="join-prompt"><strong>Get free instant welfare alerts on your phone:</strong>পেনশন ও কল্যাণ সংক্রান্ত সকল নোটিশ বিনামূল্যে পেতে যুক্ত হোন:</p>
       <a id="wa-link" href="https://whatsapp.com/channel/YOUR_CHANNEL_ID" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.68-.17 1.36z"/>
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.68-.17 1.36z"></path>
         </svg>
         <span id="wa-label">Follow WhatsApp Channel</span>
       </a>
@@ -728,22 +724,20 @@
     <section class="card qr-card" aria-label="QR Code for Notice Board">
       <div class="print-only-header">
         <h1 id="print-title">DASB Cumilla — Welfare Notice Board</h1>
-        <p id="print-subtitle">Scan to View Notices &bull; কল্যাণ নোটিশ বোর্ড দেখতে স্ক্যান করুন</p>
+        <p id="print-subtitle">Scan to View Notices • কল্যাণ নোটিশ বোর্ড দেখতে স্ক্যান করুন</p>
       </div>
       <div class="qr-grid">
-        <div class="qr-box" id="qr-canvas"></div>
+        <div class="qr-box" id="qr-canvas" title="https://dasbcumilla-svg.github.io/dasb-cumilla-notices-all/"></div>
         <div class="qr-meta">
           <h2 id="qr-heading">Scan to View Welfare Notices</h2>
-          <p id="qr-desc" style="font-size:0.9rem;color:var(--muted);">
-            Scan the QR code with your phone camera to view the latest welfare notices.
-          </p>
-          <div class="qr-url" id="qr-url-display">Loading URL...</div>
+          <p id="qr-desc" style="font-size:0.9rem;color:var(--muted);">Scan the QR code with your phone camera to view the latest welfare notices.</p>
+          <div class="qr-url" id="qr-url-display">https://dasbcumilla-svg.github.io/dasb-cumilla-notices-all/</div>
           <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-outline btn-sm" id="copy-link-btn" onclick="copyPortalUrl()">Copy Link</button>
             <button type="button" class="btn btn-primary btn-sm" id="print-qr-btn" onclick="window.print()">Print QR Card</button>
           </div>
           <div class="qr-inline-editor">
-            <input type="url" id="qr-url-inline-input" placeholder="https://your-username.github.io/dasb-cumilla-notices/" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:0.88rem;" />
+            <input type="url" id="qr-url-inline-input" placeholder="https://your-username.github.io/dasb-cumilla-notices/" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:0.88rem;">
             <button type="button" class="btn btn-primary btn-sm" id="save-qr-inline-btn" onclick="saveQrUrlFrom('qr-url-inline-input')">Save QR Link</button>
           </div>
         </div>
@@ -753,24 +747,24 @@
     <!-- Tabbed Admin Workspace -->
     <section class="card admin-workspace" id="admin-workspace" aria-label="Admin Workspace">
       <div class="admin-tabs" role="tablist">
-        <button type="button" class="admin-tab-btn active" id="tab-btn-notices" data-tab="notices" onclick="switchAdminTab('notices')">Notices</button>
-        <button type="button" class="admin-tab-btn" id="tab-btn-contacts" data-tab="contacts" onclick="switchAdminTab('contacts')">Contacts</button>
+        <button type="button" class="admin-tab-btn" id="tab-btn-notices" data-tab="notices" onclick="switchAdminTab('notices')">Notices</button>
+        <button type="button" class="admin-tab-btn active" id="tab-btn-contacts" data-tab="contacts" onclick="switchAdminTab('contacts')">Contacts</button>
         <button type="button" class="admin-tab-btn" id="tab-btn-portal" data-tab="portal" onclick="switchAdminTab('portal')">QR &amp; Portal</button>
         <button type="button" class="admin-tab-btn" id="tab-btn-security" data-tab="security" onclick="switchAdminTab('security')">Security</button>
       </div>
 
       <!-- Tab 1: Notices -->
-      <div class="admin-tab-panel active" id="tab-notices">
+      <div class="admin-tab-panel" id="tab-notices">
         <h3 id="form-heading" style="color:var(--primary);margin-bottom:10px;">Add New Welfare Notice</h3>
-        <input type="hidden" id="edit-id" />
+        <input type="hidden" id="edit-id">
         <div class="form-row">
           <div class="field">
             <label for="n-title-en">Notice Title (English)</label>
-            <input type="text" id="n-title-en" placeholder="e.g., Pension Verification Schedule — January 2027" />
+            <input type="text" id="n-title-en" placeholder="e.g., Pension Verification Schedule — January 2027">
           </div>
           <div class="field">
             <label for="n-title-bn">Notice Title (বাংলা — Optional)</label>
-            <input type="text" id="n-title-bn" placeholder="যেমন: পেনশন যাচাইকরণ সময়সূচি — জানুয়ারি ২০২৭" />
+            <input type="text" id="n-title-bn" placeholder="যেমন: পেনশন যাচাইকরণ সময়সূচি — জানুয়ারি ২০২৭">
           </div>
         </div>
         <div class="form-row">
@@ -803,7 +797,7 @@
         </div>
         <div class="field">
           <label for="n-file">Attach Scanned Document or Image (PDF, JPG, PNG, WebP — recommended &lt; 1.5 MB for localStorage / HTML export)</label>
-          <input type="file" id="n-file" accept="image/jpeg,image/png,image/webp,application/pdf" onchange="handleFileUpload(event)" />
+          <input type="file" id="n-file" accept="image/jpeg,image/png,image/webp,application/pdf" onchange="handleFileUpload(event)">
           <div id="editor-attachment-preview" class="editor-attachment-preview hidden">
             <span id="editor-attachment-name" style="font-size:0.86rem;font-weight:600;"></span>
             <button type="button" class="btn btn-danger" onclick="removeCurrentAttachment()">Remove Attachment</button>
@@ -816,27 +810,27 @@
       </div>
 
       <!-- Tab 2: Contacts -->
-      <div class="admin-tab-panel" id="tab-contacts">
+      <div class="admin-tab-panel active" id="tab-contacts">
         <h3 id="contact-form-heading" style="color:var(--primary);margin-bottom:10px;">Add Important Contact</h3>
-        <input type="hidden" id="c-edit-id" />
+        <input type="hidden" id="c-edit-id" value="">
         <div class="form-row">
           <div class="field">
             <label for="c-name-en">Name / Desk (English)</label>
-            <input type="text" id="c-name-en" placeholder="e.g., Welfare Desk" />
+            <input type="text" id="c-name-en" placeholder="e.g., Welfare Desk">
           </div>
           <div class="field">
             <label for="c-name-bn">Name / Desk (বাংলা — Optional)</label>
-            <input type="text" id="c-name-bn" placeholder="যেমন: কল্যাণ ডেস্ক" />
+            <input type="text" id="c-name-bn" placeholder="যেমন: কল্যাণ ডেস্ক">
           </div>
         </div>
         <div class="form-row">
           <div class="field">
             <label for="c-role-en">Designation / Purpose (English)</label>
-            <input type="text" id="c-role-en" placeholder="e.g., Pension & Grant Inquiries" />
+            <input type="text" id="c-role-en" placeholder="e.g., Pension &amp; Grant Inquiries">
           </div>
           <div class="field">
             <label for="c-role-bn">Designation / Purpose (বাংলা — Optional)</label>
-            <input type="text" id="c-role-bn" placeholder="যেমন: পেনশন ও অনুদান সংক্রান্ত তথ্য" />
+            <input type="text" id="c-role-bn" placeholder="যেমন: পেনশন ও অনুদান সংক্রান্ত তথ্য">
           </div>
         </div>
         <div class="form-row">
@@ -851,7 +845,7 @@
           </div>
           <div class="field">
             <label for="c-phone">Phone Number</label>
-            <input type="tel" id="c-phone" placeholder="e.g., +8801700000000" />
+            <input type="tel" id="c-phone" placeholder="e.g., +8801700000000">
           </div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -865,11 +859,11 @@
         <h3 style="color:var(--primary);margin-bottom:10px;">Permanent QR URL &amp; WhatsApp Channel</h3>
         <div class="field">
           <label for="portal-qr-url">Permanent Portal URL (for QR Code)</label>
-          <input type="url" id="portal-qr-url" placeholder="https://your-username.github.io/dasb-cumilla-notices/" />
+          <input type="url" id="portal-qr-url" placeholder="https://your-username.github.io/dasb-cumilla-notices/">
         </div>
         <div class="field">
           <label for="portal-wa-url">WhatsApp Channel URL</label>
-          <input type="url" id="portal-wa-url" placeholder="https://whatsapp.com/channel/YOUR_CHANNEL_ID" />
+          <input type="url" id="portal-wa-url" placeholder="https://whatsapp.com/channel/YOUR_CHANNEL_ID">
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" class="btn btn-primary btn-sm" onclick="savePortalSettings()">Save Portal Settings</button>
@@ -883,21 +877,21 @@
         <div class="form-row">
           <div class="field">
             <label for="sec-new-user">Admin Username</label>
-            <input type="text" id="sec-new-user" placeholder="secycumilla" />
+            <input type="text" id="sec-new-user" placeholder="secycumilla">
           </div>
           <div class="field">
             <label for="sec-curr-pass">Current Password (Required)</label>
-            <input type="password" id="sec-curr-pass" placeholder="••••••••" />
+            <input type="password" id="sec-curr-pass" placeholder="••••••••">
           </div>
         </div>
         <div class="form-row">
           <div class="field">
             <label for="sec-new-pass">New Password</label>
-            <input type="text" id="sec-new-pass" placeholder="Enter or generate new password" />
+            <input type="text" id="sec-new-pass" placeholder="Enter or generate new password">
           </div>
           <div class="field">
             <label for="sec-confirm-pass">Confirm New Password</label>
-            <input type="text" id="sec-confirm-pass" placeholder="Re-enter new password" />
+            <input type="text" id="sec-confirm-pass" placeholder="Re-enter new password">
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -921,38 +915,96 @@
       <div class="filter-row">
         <button type="button" class="filter-pill active" data-priority="all" id="prio-all" onclick="setPriorityFilter('all')">All Priorities</button>
         <button type="button" class="filter-pill" data-priority="urgent" id="prio-urgent" onclick="setPriorityFilter('urgent')">Urgent Only</button>
-        <input type="search" class="search-input" id="search-input" placeholder="Search notices by keyword..." oninput="renderNotices()" />
+        <input type="search" class="search-input" id="search-input" placeholder="Search notices by keyword..." oninput="renderNotices()">
       </div>
     </section>
 
     <!-- Notices Feed -->
     <div class="section-title">
       <h2 id="notices-heading">Latest Notices</h2>
-      <span class="badge" id="notice-count">0</span>
+      <span class="badge" id="notice-count">2</span>
     </div>
-    <div id="notices-container"></div>
+    <div id="notices-container"><article class="notice urgent">
+          <div class="notice-header">
+            <h3>Annual Pension Verification &amp; Biometric Camp — Cumilla</h3>
+            <span class="badge badge-urgent">URGENT</span>
+          </div>
+          <div class="notice-meta">
+            <span>📅 2026-12-27</span>
+            <span>📍 Cumilla</span>
+          </div>
+          <p>Retired soldiers and family pensioners of Cumilla district are requested to bring their original PPO/Service Book, NID, and active mobile phone for annual verification.</p>
+          
+          <div class="notice-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editNotice('n1')">Edit</button>
+            <button type="button" class="btn btn-danger" onclick="requestDelete('notice', 'n1')">Delete</button>
+          </div></article><article class="notice ">
+          <div class="notice-header">
+            <h3>Medical Grant Application Window — Chandpur &amp; Brahmanbaria</h3>
+            <span class="badge badge-standard">STANDARD</span>
+          </div>
+          <div class="notice-meta">
+            <span>📅 2026-12-27</span>
+            <span>📍 All Districts (Cumilla, Chandpur, Brahmanbaria)</span>
+          </div>
+          <p>Applications for emergency medical grants are now open at the DASB Cumilla welfare desk. Attach hospital discharge summaries and verified cost estimates.</p>
+          
+          <div class="notice-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editNotice('n2')">Edit</button>
+            <button type="button" class="btn btn-danger" onclick="requestDelete('notice', 'n2')">Delete</button>
+          </div></article></div>
 
     <!-- Important Contact Numbers Directory -->
     <section class="card contacts-card" aria-label="Important Contact Numbers">
       <div class="section-title" style="margin-top:0;">
         <h2 id="contacts-heading">Important Contact Numbers</h2>
-        <span class="badge" id="contact-count">0</span>
+        <span class="badge" id="contact-count">4</span>
       </div>
-      <div id="contacts-container" class="contacts-grid"></div>
+      <div id="contacts-container" class="contacts-grid"><div class="contact-item">
+          <div class="contact-name">DASB Cumilla Main Office</div>
+          <div class="contact-role">Reception &amp; General Welfare Desk</div>
+          <div class="contact-district">Cumilla</div>
+          <a class="contact-phone" href="tel:+8801700000001">📞 +8801700000001</a>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editContact('c1')">Edit</button>
+            <button type="button" class="btn btn-danger" onclick="requestDelete('contact', 'c1')">Delete</button>
+          </div></div><div class="contact-item">
+          <div class="contact-name">Chandpur Liaison Desk</div>
+          <div class="contact-role">Pension &amp; Verification Support</div>
+          <div class="contact-district">Chandpur</div>
+          <a class="contact-phone" href="tel:+8801700000002">📞 +8801700000002</a>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editContact('c2')">Edit</button>
+            <button type="button" class="btn btn-danger" onclick="requestDelete('contact', 'c2')">Delete</button>
+          </div></div><div class="contact-item">
+          <div class="contact-name">Brahmanbaria Liaison Desk</div>
+          <div class="contact-role">Welfare Grants &amp; Inquiries</div>
+          <div class="contact-district">Brahmanbaria</div>
+          <a class="contact-phone" href="tel:+8801700000003">📞 +8801700000003</a>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editContact('c3')">Edit</button>
+            <button type="button" class="btn btn-danger" onclick="requestDelete('contact', 'c3')">Delete</button>
+          </div></div><div class="contact-item">
+          <div class="contact-name">New</div>
+          <div class="contact-role"></div>
+          <div class="contact-district">All Districts (Cumilla, Chandpur, Brahmanbaria)</div>
+          <a class="contact-phone" href="tel:+8801760000006">📞 +8801760000006</a>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editContact('c1798352186877')">Edit</button>
+            <button type="button" class="btn btn-danger" onclick="requestDelete('contact', 'c1798352186877')">Delete</button>
+          </div></div></div>
     </section>
 
     <!-- Bottom Admin Bar -->
     <div class="admin-bar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span class="admin-status-badge" id="admin-status-badge">&#128275; Admin Logged In</span>
-        <button type="button" class="btn btn-outline" id="toggle-edit-btn" onclick="handleAuthButton()">Admin Login</button>
+        <span class="admin-status-badge" id="admin-status-badge">🔓 Admin Logged In</span>
+        <button type="button" class="btn btn-outline" id="toggle-edit-btn" onclick="handleAuthButton()">Log Out</button>
       </div>
       <button type="button" class="btn btn-primary admin-only" id="export-btn" onclick="exportHTML()">Export Updated index.html</button>
     </div>
 
-    <footer id="footer-text">
-      DASB Cumilla &bull; Mobile Welfare Portal &bull; Always verify deadlines with the office before travel.
-    </footer>
+    <footer id="footer-text">DASB Cumilla • Mobile Welfare Portal • Always verify deadlines with the office before travel.</footer>
   </main>
 
   <!-- Rebuilt Admin Login Modal -->
@@ -960,21 +1012,21 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="login-modal-title">Admin Login</h3>
-        <button type="button" class="modal-close-btn" aria-label="Close login modal" onclick="closeLoginModal()">&times;</button>
+        <button type="button" class="modal-close-btn" aria-label="Close login modal" onclick="closeLoginModal()">×</button>
       </div>
       <form id="login-form" onsubmit="submitPasswordLogin(event)">
         <div id="login-error-box" class="login-error-box hidden" role="alert"></div>
 
         <div class="field">
           <label for="login-username" id="login-username-label">Username</label>
-          <input type="text" id="login-username" name="username" placeholder="secycumilla" autocomplete="username" required />
+          <input type="text" id="login-username" name="username" placeholder="secycumilla" autocomplete="username" required="">
         </div>
 
         <div class="field">
           <label for="login-password" id="login-password-label">Password</label>
           <div class="password-row">
-            <input type="password" id="login-password" name="password" placeholder="Enter password" autocomplete="current-password" required />
-            <button type="button" class="password-toggle-btn" id="login-pass-toggle" onclick="toggleLoginPassword()">Show</button>
+            <input type="text" id="login-password" name="password" placeholder="Enter password" autocomplete="current-password" required="">
+            <button type="button" class="password-toggle-btn" id="login-pass-toggle" onclick="toggleLoginPassword()">Hide</button>
           </div>
         </div>
 
@@ -991,7 +1043,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="delete-modal-title">Confirm Delete</h3>
-        <button type="button" class="modal-close-btn" aria-label="Close delete modal" onclick="closeDeleteModal()">&times;</button>
+        <button type="button" class="modal-close-btn" aria-label="Close delete modal" onclick="closeDeleteModal()">×</button>
       </div>
       <p id="delete-modal-desc" style="font-size:0.92rem;color:var(--muted);">Are you sure you want to delete this item?</p>
       <div class="modal-actions">
@@ -1003,7 +1055,7 @@
 
   <!-- Lightbox Modal -->
   <div id="lightbox-modal" class="lightbox-overlay hidden" role="dialog" aria-modal="true" onclick="closeLightbox(event)">
-    <img id="lightbox-img" class="lightbox-img" src="" alt="Scanned notice attachment preview" />
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Scanned notice attachment preview">
     <button type="button" class="btn btn-outline btn-sm" onclick="closeLightbox()" style="background:#ffffff;">Close Preview</button>
   </div>
 
@@ -1061,9 +1113,18 @@
       "roleBn": "কল্যাণ অনুদান ও তথ্য",
       "district": "Brahmanbaria",
       "phone": "+8801700000003"
+    },
+    {
+      "id": "c1798352186877",
+      "nameEn": "New",
+      "nameBn": "new",
+      "roleEn": "",
+      "roleBn": "",
+      "district": "All Districts (Cumilla, Chandpur, Brahmanbaria)",
+      "phone": "+8801760000006"
     }
   ],
-  "qrUrl": "",
+  "qrUrl": "https://dasbcumilla-svg.github.io/dasb-cumilla-notices-all/",
   "whatsappUrl": "https://whatsapp.com/channel/YOUR_CHANNEL_ID"
 }
   </script>
@@ -1075,7 +1136,7 @@
   "salt": "dasb_cumilla_salt_v1",
   "hash": "a8d94f3d1d9e0f5b5f2c0d3b6a4e8c9f0a1b2c3d4e5f60718293a4b5c6d7e8f9",
   "isDefault": true,
-  "fallbackHash": ""
+  "fallbackHash": "dae059518e999525"
 }
   </script>
 
@@ -1868,5 +1929,5 @@
 
     applyLanguage();
   </script>
-</body>
-</html>
+
+</body></html>
